@@ -167,6 +167,9 @@ button { border: 0; }
 .auth-input:focus-within { border-color: #8abcf7; box-shadow: 0 0 0 3px rgb(76 151 242 / 12%); }
 .auth-input input { min-width: 0; flex: 1; border: 0; outline: 0; color: #274566; background: transparent; font-size: 13px; }
 .auth-input input::placeholder { color: #a9b8c7; }
+.auth-input select { min-width: 0; flex: 1; border: 0; outline: 0; appearance: none; color: #274566; background: transparent; font-size: 13px; cursor: pointer; }
+.auth-input select:invalid { color: #a9b8c7; }
+.auth-select-chevron { flex: 0 0 auto; color: #8ca2b9; pointer-events: none; }
 .auth-form .button { width: 100%; margin-top: 5px; }
 .auth-switch { margin: 22px 0 0; color: #8a9caf; font-size: 11px; text-align: center; }
 .auth-switch a { font-weight: 700; }

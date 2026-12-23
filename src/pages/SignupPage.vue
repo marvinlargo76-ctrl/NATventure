@@ -1,5 +1,8 @@
 <script setup>
-import { ArrowLeft, Compass, LockKeyhole, Mail, UserRound } from '@lucide/vue'
+import { ArrowLeft, ChevronDown, Compass, LockKeyhole, Mail, UserRound, UsersRound } from '@lucide/vue'
+import { ref } from 'vue'
+
+const section = ref('')
 </script>
 
 <template>
@@ -36,6 +39,19 @@ import { ArrowLeft, Compass, LockKeyhole, Mail, UserRound } from '@lucide/vue'
           type="email"
           placeholder="you@example.com"
         ></span></label>
+        <label for="student-section">Section <span class="auth-input"><UsersRound :size="17" /><select
+          id="student-section"
+          v-model="section"
+          required
+          aria-label="Student section"
+        >
+          <option
+            value=""
+            disabled
+          >Select your section</option>
+          <option value="A">Section A</option>
+          <option value="B">Section B</option>
+        </select><ChevronDown class="auth-select-chevron" :size="16" aria-hidden="true" /></span></label>
         <label>Password <span class="auth-input"><LockKeyhole :size="17" /><input
           type="password"
           placeholder="Create a password"
