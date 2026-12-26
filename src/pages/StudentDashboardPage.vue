@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { devStudentSession, logoutTestStudent } from '../auth/devStudentSession'
 import {
   Activity,
   ArrowRight,
@@ -36,15 +37,15 @@ const mobileMenuOpen = ref(false)
 const notificationsOpen = ref(false)
 const profileMenuOpen = ref(false)
 
-const student = {
-  displayName: 'Alex',
-  grade: 'Grade 6',
-  section: 'Section A',
-  points: 1250,
-  level: 5,
-  levelName: 'Curious Explorer',
+const student = computed(() => devStudentSession.student || {
+  displayName: 'Explorer',
+  grade: 6,
+  section: '',
+  points: 0,
+  level: 1,
+  levelName: 'Explorer',
   avatar: '/characters/female-student.png',
-}
+})
 
 const subjects = [
   { name: 'Mathematics', slug: 'mathematics', description: 'Solve problems and build number confidence.', lessons: 18, progress: 62, icon: Calculator, tone: 'blue' },
@@ -113,7 +114,8 @@ function openLesson(lesson) {
 }
 
 function logout() {
-  router.push('/login')
+  logoutTestStudent()
+  router.replace('/login')
 }
 
 const navigation = [
@@ -153,7 +155,7 @@ const navigation = [
       <div class="sidebar-bottom">
         <div class="sidebar-profile">
           <img :src="student.avatar" :alt="`${student.displayName} avatar`">
-          <div class="sidebar-profile__copy"><strong>{{ student.displayName }} Explorer</strong><span>{{ student.grade }} · {{ student.section }}</span></div>
+          <div class="sidebar-profile__copy"><strong>{{ student.displayName }}</strong><span>Grade {{ student.grade }} · Section {{ student.section }}</span></div>
           <button type="button" aria-label="Student settings" @click="openSection('settings')"><Settings :size="17" /></button>
         </div>
         <button class="sidebar-logout" type="button" @click="logout"><LogOut :size="17" /> Log Out</button>
